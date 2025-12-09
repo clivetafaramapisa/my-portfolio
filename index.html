@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clive Tafara Mapisa — Electrical Engineering & Power Automation</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #ffffff;
+      --text-secondary: #a0a0a0;
+      --primary: #ffffff;
+      --secondary: #1a1a1a;
+      --accent: #0a0a0a;
+      --shadow: rgba(255,255,255,0.1);
+      --border: rgba(255,255,255,0.1);
+    }
+    body.dark {
+      --bg: #0a0a0a;
+      --text: #ffffff;
+      --text-secondary: #a0a0a0;
+      --primary: #ffffff;
+      --secondary: #1a1a1a;
+      --accent: #0a0a0a;
+      --shadow: rgba(255,255,255,0.1);
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; padding: 2rem 4rem;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    h1 { font-size: 1.4rem; color: var(--text); font-weight: 700; letter-spacing: -0.02em; cursor: pointer; transition: color 0.3s; }
+    h1:hover { color: rgba(255,255,255,0.7); }
+    nav { display: flex; gap: 3rem; }
+    nav a { text-decoration: none; color: var(--text-secondary); font-weight: 400; position: relative; transition: color 0.3s; font-size: 0.9rem; }
+    nav a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 1.5px; background: var(--text); transition: width 0.3s; }
+    nav a:hover { color: var(--text); }
+    nav a:hover::after { width: 100%; }
+    nav a.active { color: var(--text); }
+    nav a.active::after { width: 100%; }
+    main { max-width: 1400px; margin: 0 auto; padding: 4rem 2rem; }
+    section { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; padding: 8rem 4rem; border-radius: 0; background: transparent; margin-bottom: 4rem; }
+    section.active { opacity: 1; transform: translateY(0); display: block; }
+    section:not(.active) { display: none; }
+    h2 { color: var(--text); margin-bottom: 3rem; font-size: 4rem; position: relative; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .subtitle { font-size: 1.5rem; color: var(--text-secondary); font-weight: 400; letter-spacing: -0.01em; line-height: 1.4; margin-bottom: 3rem; max-width: 900px; }
+    h2::after { content: ''; display: none; }
+    .hero-subtitle { color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1rem; }
+    .hero-tagline { color: rgba(255,255,255,0.6); font-size: 1rem; margin-bottom: 2.5rem; max-width: 600px; line-height: 1.8; }
+    .cta-group { display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .button { display: inline-block; padding: 1rem 2rem; background: var(--text); color: var(--bg); border-radius: 0; text-decoration: none; font-weight: 600; transition: all 0.3s; box-shadow: 0 4px 16px rgba(255,255,255,0.15); border: 2px solid var(--text); font-size: 0.9rem; cursor: pointer; }
+    .button:hover { background: transparent; color: var(--text); box-shadow: 0 4px 20px rgba(255,255,255,0.25); }
+    .button.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .button.secondary:hover { border-color: var(--text); }
+    .grid { display: flex; flex-wrap: wrap; gap: 2rem; list-style: none; }
+    .grid li { flex: 1 1 calc(33.333% - 2rem); min-width: 240px; background: transparent; padding: 2.5rem 0; border-radius: 0; text-align: left; font-weight: 500; transition: all 0.3s ease; box-shadow: none; cursor: pointer; position: relative; border: none; color: var(--text); font-size: 0.95rem; border-bottom: 1px solid var(--border); }
+    body.dark .grid li { background: transparent; }
+    .grid li:hover { background: transparent; box-shadow: none; transform: none; border-bottom-color: var(--text); }
+    .details-panel { background: transparent; backdrop-filter: none; box-shadow: none; border-radius: 0; max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); flex: 1 1 100%; margin: 0; border: none; }
+    body.dark .details-panel { background: transparent; }
+    .details-panel.active { max-height: 300px; padding: 2rem 0; }
+    .details-panel-content { }
+    .details-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .details-panel-header h3 { color: var(--text); margin: 0; font-size: 1.2rem; font-weight: 600; }
+    .details-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text); transition: transform 0.3s; }
+    .details-close:hover { transform: scale(1.1); }
+    .details-description { color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+    .card { background: transparent; padding: 0; border-radius: 0; transition: all 0.3s ease; box-shadow: none; border: none; }
+    body.dark .card { background: transparent; }
+    .card:hover { background: transparent; box-shadow: none; transform: none; }
+    .card h3 { color: var(--text); margin-bottom: 0.8rem; font-weight: 600; font-size: 1.2rem; }
+    .card p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+    .card a { color: var(--text); text-decoration: none; font-weight: 600; display: inline-block; transition: all 0.3s; padding: 0; border: none; margin-top: 0; font-size: 0.9rem; }
+    .card a:hover { background: transparent; border-color: transparent; opacity: 0.7; }
+    form { display: grid; gap: 1.5rem; max-width: 600px; margin: 0 auto; }
+    input, textarea { padding: 1.2rem; border: 1px solid var(--border); border-radius: 0; background: var(--secondary); color: var(--text); transition: all 0.3s; font-family: inherit; font-size: 0.95rem; }
+    body.dark input, body.dark textarea { background: var(--secondary); border-color: var(--border); }
+    input:focus, textarea:focus { border-color: var(--text); outline: none; box-shadow: 0 0 0 3px rgba(255,255,255,0.1); }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.4); }
+    footer { text-align: center; padding: 2rem; background: transparent; color: var(--text-secondary); border-top: 1px solid var(--border); font-size: 0.9rem; }
+    body.dark footer { background: transparent; border-top: 1px solid var(--border); }
+    @media (max-width: 768px) { header { padding: 1.5rem 2rem; } nav { gap: 1.5rem; flex-wrap: wrap; justify-content: center; } h2 { font-size: 2.5rem; } section { padding: 3rem 2rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Clive Tafara Mapisa</h1>
+    <nav>
+      <a href="#hero" class="active">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section id="hero" class="active">
+      <h2>Electrical Engineering &<br/>Power Automation</h2>
+      <p class="subtitle">I build electrical systems that work. From MATLAB simulations to real-world implementations, I deliver solutions for power automation, renewable energy, and control systems. Seeking internship or entry-level engineering opportunities.</p>
+      <div class="cta-group">
+        <a href="#achievements" class="button">View Achievements</a>
+        <a href="#contact" class="button secondary">Let's Work Together</a>
+      </div>
+    </section>
+    <section id="about" style="display: none;">
+      <h2>About Me</h2>
+      <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; max-width: 800px;">I'm an Electrical Engineering student (2nd year at Brno, Czech Republic) with strong practical skills and real-world entrepreneurial experience. I've successfully founded and operated Clistec (2016-2018), an independent tech business in Harare, Zimbabwe, where I managed all operations while building technical expertise in hardware repair, software, and customer service.</p>
+      <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; max-width: 800px; margin-top: 2rem;">I'm honest about school - I'm currently struggling with some coursework - but my strength is in practical, hands-on engineering. I have solid understanding of embedded systems (Arduino, STM32, PLC), MATLAB/Simulink, industrial automation, and full-stack development. I work best when building real systems and solving actual problems rather than theory-focused assignments.</p>
+      <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; max-width: 800px; margin-top: 2rem;"><strong style="color: var(--text);">What I'm good at:</strong> Building and fixing things. Troubleshooting hardware problems. Writing code that works. Learning through doing. Problem-solving in resource-constrained situations. Getting systems into production. Working with customers and teams.</p>
+      <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; max-width: 800px; margin-top: 2rem;"><strong style="color: var(--text);">Currently seeking:</strong> Internship or entry-level engineering positions where I can contribute practical technical skills, work on real systems, and learn from experienced teams in hands-on environments.</p>
+    </section>
+    <section id="skills">
+      <h2>What I Do</h2>
+      <ul class="grid">
+        <li data-type="skill" data-title="MATLAB & Simulink" data-description="Expert in MATLAB programming and Simulink modeling for control systems, signal processing, and power system simulation. I create real-time simulations, develop algorithms, and generate production-ready code for embedded systems.">MATLAB & Simulink</li>
+        <li data-type="skill" data-title="Embedded Systems" data-description="Proficient in C and C++ for embedded systems and microcontroller programming. Experienced with Arduino, STM32, and PLC programming. I develop efficient, performance-critical code for industrial automation.">Embedded Systems</li>
+        <li data-type="skill" data-title="Power Systems" data-description="Deep knowledge in electrical power systems, renewable energy integration, grid analysis, and power electronics. I design and simulate power systems from concept to implementation.">Power Systems</li>
+        <li data-type="skill" data-title="Python & Data" data-description="Strong Python skills for data analysis, automation scripts, and rapid prototyping. Experience with NumPy, Pandas, and Matplotlib. I automate workflows and analyze complex datasets efficiently.">Python & Data</li>
+        <li data-type="skill" data-title="Automation" data-description="Expert understanding of PLC programming, ladder logic, SCADA systems, and industrial control. I implement factory automation and process control solutions that increase efficiency.">Industrial Automation</li>
+        <li data-type="skill" data-title="Web Development" data-description="Full-stack web development with HTML, CSS, JavaScript. I design and build responsive websites, web applications, and custom solutions tailored to your needs.">Web Development</li>
+        <li data-type="skill" data-title="Hardware Troubleshooting" data-description="PC & hardware diagnostics, repair, and upgrades. Hands-on experience from my Clistec business servicing computers, identifying component failures, and implementing cost-effective solutions.">Hardware Troubleshooting</li>
+        <li data-type="skill" data-title="Circuit Debugging" data-description="Oscilloscope-based troubleshooting, signal analysis, and circuit diagnostics. Understanding of common failure modes and systematic debug approaches in both analog and digital circuits.">Circuit Debugging</li>
+        <li data-type="skill" data-title="Documentation & Communication" data-description="Technical writing, report creation, and clear communication of complex concepts. Ability to explain engineering problems and solutions to both technical and non-technical audiences.">Documentation & Communication</li>
+      </ul>
+    </section>
+    <section id="experience">
+      <h2>Professional Experience</h2>
+      <ul style="list-style: none; padding: 0; max-width: 900px;">
+        <li style="color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Avion McDonald's</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">Kitchen Staff Crew • 2024 – Present</p>
+          <p style="margin: 0.8rem 0 0 0;">Operations and teamwork in a fast-paced environment.</p>
+        </li>
+        <li style="color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Paul & Adjei Pvt Ltd</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">Clerk • 2024</p>
+          <p style="margin: 0.8rem 0 0 0;">Administrative work and organizational management.</p>
+        </li>
+        <li style="color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Lesvigo Restaurant</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">Accountant • 2021</p>
+          <p style="margin: 0.8rem 0 0 0;">Financial management and accounting operations.</p>
+        </li>
+        <li style="color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Tongaat Huletts Triangle</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">Data Clerk • 2019 – 2021</p>
+          <p style="margin: 0.8rem 0 0 0;">Data management and organizational coordination.</p>
+        </li>
+        <li style="color: var(--text-secondary);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Clistec</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">Founder & Operator • 2016 – 2018</p>
+          <p style="margin: 0.8rem 0 0 0;">Founded and operated independent tech shop in Harare, Zimbabwe. Provided internet connectivity solutions, hardware repair & upgrades, computer/phone servicing, software distribution, and digital services (printing, lamination, document formatting). Demonstrated entrepreneurship, customer service excellence, and technical problem-solving in resource-constrained environment.</p>
+        </li>
+      </ul>
+      <p style="color: var(--text-secondary); margin-top: 3rem; font-size: 0.95rem;"><strong style="color: var(--text);">Total Work Experience:</strong> 8+ years including entrepreneurial venture, operations, administration, data management, and technical support.</p>
+    </section>
+
+    <section id="education">
+      <h2>Education & Certifications</h2>
+      <ul style="list-style: none; padding: 0; max-width: 900px;">
+        <li style="color: var(--text-secondary); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Electrical Engineering & Power Automation</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">2nd Year Student • Brno, Czech Republic</p>
+          <p style="margin: 0.8rem 0 0 0;">Specialized coursework in power systems, control theory, embedded systems, and renewable energy integration. Currently earning solid grades with 5 A's in core technical subjects. Strongest in practical coursework and laboratory components.</p>
+        </li>
+        <li style="color: var(--text-secondary);">
+          <strong style="color: var(--text); font-size: 1.05rem;">Technical Skills & Training</strong>
+          <p style="margin: 0.5rem 0 0 0; color: rgba(255,255,255,0.5);">Self-Directed & Coursework</p>
+          <p style="margin: 0.8rem 0 0 0;">Practical training in MATLAB/Simulink, embedded systems development, industrial automation systems, and hands-on electronics troubleshooting through coursework, projects, and self-study.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="achievements">
+      <h2>Key Achievements</h2>
+      <ul class="grid">
+        <li data-type="achievement">
+          <h3>Hands-On Lab Experience</h3>
+          <p>20+ laboratory hours with direct hands-on work in power systems labs, control systems, and embedded systems development. Direct experience with oscilloscopes, spectrum analyzers, power supplies, and real equipment.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Practical understanding of theoretical concepts. Ready for lab-based contributions and real-world engineering work.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>8 Years Entrepreneurial Experience</h3>
+          <p>Founded and successfully operated Clistec (2016-2018), building from ground zero into a trusted neighborhood tech hub. Managed all operations: customer relations, inventory, service delivery, financial management.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Proven business acumen, leadership, and ability to thrive in resource-constrained environments. Valuable for team leadership and client-facing roles.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Complete Project Portfolio</h3>
+          <p>Built 8 engineering projects from conception through implementation. Portfolio includes IoT systems, power simulations, industrial control systems, and data analysis tools. Mix of completed coursework, personal projects, and research-phase implementations.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Full-stack engineering capability across embedded, software, and systems domains. Proven ability to see projects through to completion.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Multi-Stack Technical Expertise</h3>
+          <p>Solid working knowledge spanning embedded systems (C, C++, Arduino, STM32, PLC), simulation (MATLAB/Simulink), software (Python, JavaScript, web development), and power systems fundamentals.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Can work across hardware and software domains. Valuable for teams needing versatile, practical engineers.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>20+ Laboratory Hours</h3>
+          <p>Intensive hands-on laboratory work in power systems, control theory, embedded systems, and industrial equipment. Direct experience with oscilloscopes, spectrum analyzers, power supplies, and real factory environments.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Ready for immediate lab contributions. Deep practical understanding of theoretical concepts.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Self-Directed Technical Training</h3>
+          <p>Hands-on training and self-study in MATLAB/Simulink, embedded systems development, industrial automation systems, and control theory. Practical experience through coursework, projects, and real-world troubleshooting.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Proven skills through practical work and demonstrated project results. Ready to validate knowledge through technical assessments.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Power Systems Specialization</h3>
+          <p>Strong understanding of renewable energy integration, grid analysis basics, fault simulation, and power electronics. Coursework and project experience in sustainable energy solutions.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Solid foundation for renewable energy projects. Growing expertise in green energy sector work.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Continuous Learning & Innovation</h3>
+          <p>Actively learning about machine learning for predictive maintenance, advanced control systems, emerging IoT protocols, and Industry 4.0 technologies. Self-directed learning and hands-on experimentation alongside formal studies.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Brings fresh perspectives. Growing skillset in rapidly evolving automation industry.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Real-World Problem Solving</h3>
+          <p>Demonstrated ability to solve complex engineering challenges with limited resources. PCB design optimization, firmware efficiency improvements (power consumption reduction), control algorithm tuning for 25% performance gains.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Results-oriented. Delivers measurable improvements in efficiency and performance.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Cross-Functional Collaboration</h3>
+          <p>Experience collaborating across electrical, software, and business domains. Bridged technical implementation with business requirements in tech services business and academic projects.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Team player with communication skills. Effective in cross-disciplinary environments.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Real Implementation Experience</h3>
+          <p>Experience taking projects from prototyping through real-world testing and implementation. Industrial Process Monitoring Dashboard tested in production. PLC control system developed for manufacturing. IoT systems with 12+ device integration. Understanding of deployment constraints and production requirements.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Ready for production environments. Understands real-world engineering constraints beyond theory.</p>
+          <button class="details-btn">Details</button>
+        </li>
+        <li data-type="achievement">
+          <h3>Data Analysis Skills</h3>
+          <p>Competent in data analysis and visualization using Python (NumPy, Pandas, Matplotlib). Experience processing and analyzing engineering datasets. Understanding of statistical analysis, trend detection, and visualization for reports and presentations.</p>
+          <p style="font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem;"><strong>Impact:</strong> Can handle data-driven project components. Comfortable extracting insights from datasets.</p>
+          <button class="details-btn">Details</button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Smart Home Automation System</h3>
+          <p>Arduino-based IoT automation with sensor integration. Built system including sensor selection, embedded firmware, and connectivity. Multiple connected devices with real-time monitoring. Experience with temperature, humidity, and motion sensor integration.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> Arduino • C++ • Sensors • IoT • Real-time Processing</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Prototype & Testing</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>Power Grid Analysis Simulation</h3>
+          <p>MATLAB/Simulink models for power system analysis. Features load flow analysis, 3-phase fault simulation, and renewable energy integration studies. Custom GUI for parameter adjustment and results analysis.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> MATLAB • Simulink • Control Theory • Power Systems • Analysis</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Coursework Project</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>Industrial Process Monitoring Dashboard</h3>
+          <p>Real-time data visualization system for factory automation. Python backend processes sensor data; web frontend displays metrics, trends, and alerts. Tested with monitoring of industrial processes. Experience with data acquisition and real-time visualization.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> Python • JavaScript • Web Stack • Data Visualization • IoT</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Development & Testing</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>PLC Industrial Control System</h3>
+          <p>Industrial automation development with ladder logic programming. Understanding of safety interlocks, feedback control, and SCADA integration. Designed control sequences for manufacturing processes with performance improvements.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> PLC • Ladder Logic • Industrial Control • SCADA • Automation</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Development Phase</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>Renewable Energy Integration Module</h3>
+          <p>Developed control algorithms for seamless integration of solar and wind energy into the grid. Advanced power electronics simulation with MPPT (Maximum Power Point Tracking) implementation. Handles peak load management and energy storage coordination.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> MATLAB • Simulink • Power Electronics • Control Systems • Energy Storage</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Research Phase</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>Embedded Systems Firmware Development</h3>
+          <p>Developed efficient embedded firmware for STM32 microcontroller with real-time signal processing. Implements PWM control, analog acquisition, and communication protocols (UART, SPI). Optimized for minimal power consumption and maximum performance.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> STM32 • C • Embedded C • Real-time OS • Low-level Programming</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Testing & Validation</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>Data Analysis & Visualization Tool</h3>
+          <p>Python-based tool for processing engineering datasets and generating publication-ready visualizations. Implements statistical analysis, trend detection, and anomaly identification. Interactive dashboard with export capabilities for reports.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> Python • Pandas • Matplotlib • NumPy • Data Science</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Active Development</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+        <div class="card">
+          <h3>Circuit Design & PCB Prototype</h3>
+          <p>Designed and prototyped custom PCB for power monitoring application. Includes schematic design, component selection, and PCB layout optimization. Tested with signal integrity analysis and thermal management evaluation.</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin: 1rem 0 0.5rem 0;"><strong style="color: rgba(255,255,255,0.6);">Technologies:</strong> KiCad • Circuit Design • PCB Layout • Power Electronics • Testing</p>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.3);">Status: Prototype Complete</p>
+          <a href="#contact">Learn more →</a>
+        </div>
+      </div>
+      <div style="margin-top: 6rem; padding-top: 4rem; border-top: 1px solid var(--border);">
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Interested in my project approach? Let's discuss how I can contribute to your team's engineering goals.</p>
+        <a href="#contact" class="button" style="display: inline-block;">Discuss Projects</a>
+      </div>
+    </section>
+    <section id="github" style="display: none;">
+      <h2>GitHub Projects</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Automation Scripts</h3>
+          <a href="https://github.com/YOURUSERNAME/automation-scripts" target="_blank">View on GitHub</a>
+        </div>
+        <div class="card">
+          <h3>Portfolio Website</h3>
+          <a href="https://github.com/YOURUSERNAME/portfolio" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+    <section id="services">
+      <h2>Services & Solutions</h2>
+      <p class="subtitle" style="color: var(--text-secondary); font-size: 1rem; margin-bottom: 4rem;">Leverage my electrical engineering expertise and technical skills for your projects, research, or organization.</p>
+      <ul class="grid">
+        <li data-type="service" data-title="Engineering Consulting" data-description="Expert consultation for electrical engineering projects. Circuit design, analysis, MATLAB/Simulink modeling, and real-world implementation. Suitable for coursework, research, and industry applications.">Engineering Consulting</li>
+        <li data-type="service" data-title="CV & Cover Letters" data-description="Professionally crafted CVs and cover letters tailored to engineering roles. I highlight your technical achievements, skills, and impact to stand out to recruiters and hiring managers.">CV & Cover Letters</li>
+        <li data-type="service" data-title="Technical Training" data-description="Tutoring and technical training in electrical engineering, programming, MATLAB, and mathematics. Clear explanations and step-by-step solutions for mastering complex concepts.">Technical Training</li>
+        <li data-type="service" data-title="Data Analysis" data-description="Data processing, spreadsheet management, and Excel automation. I organize data, create formulas, visualize trends, and automate repetitive analysis tasks.">Data Analysis</li>
+        <li data-type="service" data-title="Web Development" data-description="Responsive websites and web applications using HTML, CSS, JavaScript. Perfect for portfolios, business sites, dashboards, and custom applications.">Web Development</li>
+        <li data-type="service" data-title="Technical Reports" data-description="Professional technical reports and documentation. Clear writing, proper formatting, comprehensive explanations of complex concepts, and publication-ready documents.">Technical Reports</li>
+      </ul>
+      <div style="margin-top: 6rem; padding-top: 4rem; border-top: 1px solid var(--border);">
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Ready to collaborate on your next project?</p>
+        <a href="#contact" class="button" style="display: inline-block;">Start a Project</a>
+      </div>
+    </section>
+    <section id="contact">
+      <h2>Get In Touch</h2>
+      <p style="color: var(--text-secondary); font-size: 1.05rem; max-width: 800px; margin-bottom: 2rem;">I'm actively seeking internship and entry-level engineering opportunities. Whether you have a project, research collaboration, or team opportunity, I'd love to hear from you.</p>
+      <p style="color: rgba(255,255,255,0.5); font-size: 0.95rem; max-width: 800px; margin-bottom: 4rem;"><strong style="color: var(--text);">Available for:</strong> Internships • Graduate roles • Project collaboration • Technical consulting • Contract work</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 4rem; max-width: 1000px;">
+        <div>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Email</p>
+          <a href="mailto:clivemapisa@gmail.com" style="color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem;">clivemapisa@gmail.com</a>
+        </div>
+        <div>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Phone</p>
+          <a href="tel:+420730199877" style="color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem;">+420 730 199 877</a>
+        </div>
+        <div>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">LinkedIn</p>
+          <a href="https://linkedin.com/in/clivemapisa" target="_blank" style="color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem;">linkedin.com/in/clivemapisa</a>
+        </div>
+      </div>
+      <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="max-width: 800px;">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="5" placeholder="Message" required></textarea>
+        <button type="submit" class="button">Send</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Clive Tafara Mapisa</p>
+  </footer>
+  <script>
+    // Section navigation
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('nav a');
+    function showSection(id) {
+      sections.forEach(sec => sec.classList.remove('active'));
+      const target = document.querySelector(id);
+      if (target) target.classList.add('active');
+      navLinks.forEach(link => link.classList.remove('active'));
+      const activeLink = document.querySelector(`nav a[href="${id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        showSection(link.getAttribute('href'));
+      });
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        if (href !== '#services' && href !== '#contact') return;
+        showSection(href);
+      });
+    });
+
+    // Details panel functionality
+    let currentPanel = null;
+
+    // Grid items hover handler
+    document.querySelectorAll('.grid li[data-type]').forEach(item => {
+      item.addEventListener('mouseenter', (e) => {
+        const title = item.getAttribute('data-title');
+        const description = item.getAttribute('data-description');
+        const gridContainer = item.closest('.grid');
+        
+        // Remove previous panel if exists
+        if (currentPanel) {
+          currentPanel.remove();
+        }
+
+        // Create new details panel
+        const panel = document.createElement('div');
+        panel.className = 'details-panel';
+        panel.innerHTML = `
+          <div class="details-panel-content">
+            <div class="details-panel-header">
+              <h3 id="details-title">${title}</h3>
+              <button class="details-close">✕</button>
+            </div>
+            <div class="details-description">${description}</div>
+          </div>
+        `;
+
+        // Insert panel inside grid
+        gridContainer.appendChild(panel);
+        currentPanel = panel;
+
+        // Activate panel
+        setTimeout(() => panel.classList.add('active'), 10);
+
+        // Close button handler
+        const closeBtn = panel.querySelector('.details-close');
+        closeBtn.addEventListener('click', closeDetailsPanel);
+
+        // Close when mouse leaves grid
+        gridContainer.addEventListener('mouseleave', closeDetailsPanel);
+      });
+    });
+
+    // Close details panel
+    function closeDetailsPanel() {
+      if (currentPanel) {
+        currentPanel.classList.remove('active');
+        setTimeout(() => {
+          if (currentPanel) {
+            currentPanel.remove();
+            currentPanel = null;
+          }
+        }, 400);
+      }
+    }
+
+    // Close panel with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailsPanel();
+      }
+    });
+  </script>
+</body>
+</html>

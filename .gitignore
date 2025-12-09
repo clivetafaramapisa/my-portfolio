@@ -1,0 +1,14 @@
+/.vscode
+.DS_Store
+node_modules/
+npm-debug.log
+.env
+.idea
+*.log
+__pycache__/
+*.pyc
+/.cache
+/.sass-cache
+dist/
+build/
+Thumbs.db
